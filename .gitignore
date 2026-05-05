@@ -1,0 +1,36 @@
+# Yii2
+/backend/runtime/
+/backend/web/assets/
+/backend/vendor/
+/backend/node_modules/
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+mysql_data/
+backend_vendor/
+
+# Build artifacts
+*.tar.gz
+*.zip

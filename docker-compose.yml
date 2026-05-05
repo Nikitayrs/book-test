@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: book_catalog
+      MYSQL_USER: book_user
+      MYSQL_PASSWORD: book_pass
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/config/db.php:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - book-net
+    ports:
+      - "3306:3306"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../docker/backend/Dockerfile
+    volumes:
+      - ./backend:/app
+      - backend_vendor:/app/vendor
+    environment:
+      - DB_DSN=mysql:host=mysql;dbname=book_catalog
+      - DB_USERNAME=root
+      - DB_PASSWORD=root
+      - SMS_API_KEY=эмулятор
+      - SMS_API_URL=https://smspilot.ru/api.php
+    working_dir: /app
+    networks:
+      - book-net
+    ports:
+      - "8080:8080"
+    command: php -S 0.0.0.0:8080 -t web
+    depends_on:
+      - mysql
+
+networks:
+  book-net:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  backend_vendor:
